@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Entreno Pro" />
   <title>Entreno Pro · Plan de 5 Días</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1120'/%3E%3Ccircle cx='64' cy='28' r='11' fill='%2338bdf8'/%3E%3Cpath d='M48 47h32l-4 31H52l-4-31z' fill='%2338bdf8'/%3E%3Cpath d='M53 78h22l4 29h-9l-3-20-3 20h-9l3-29z' fill='%23f8fafc'/%3E%3Cpath d='M48 51L24 38M80 51l24-13' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='14' y='26' width='10' height='24' rx='3' fill='%2322c55e'/%3E%3Crect x='104' y='26' width='10' height='24' rx='3' fill='%2322c55e'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1120'/%3E%3Ccircle cx='64' cy='28' r='11' fill='%2338bdf8'/%3E%3Cpath d='M48 47h32l-4 31H52l-4-31z' fill='%2338bdf8'/%3E%3Cpath d='M53 78h22l4 29h-9l-3-20-3 20h-9l3-29z' fill='%23f8fafc'/%3E%3Cpath d='M48 51L24 38M80 51l24-13' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='14' y='26' width='10' height='24' rx='3' fill='%2322c55e'/%3E%3Crect x='104' y='26' width='10' height='24' rx='3' fill='%2322c55e'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -48,7 +52,7 @@
       padding-bottom: 98px;
     }
 
-    /* Cabecera fija con cronómetro y pestañas de días */
+    /* Cabecera fija con icono, cronómetro y pestañas de días */
     .app-header {
       position: sticky;
       top: 0;
@@ -66,9 +70,29 @@
       gap: 10px;
     }
 
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
     .brand-title {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--text);
@@ -76,22 +100,22 @@
 
     .brand-sub {
       margin: 2px 0 0;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 215px;
+      max-width: 185px;
     }
 
     .session-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
@@ -110,7 +134,7 @@
     }
 
     .session-time {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -193,6 +217,13 @@
       margin: 2px 0 0;
       font-size: 0.76rem;
       color: var(--muted);
+    }
+
+    .last-ref-tag {
+      margin: 4px 0 0;
+      font-size: 0.73rem;
+      color: #7dd3fc;
+      font-weight: 600;
     }
 
     .badge {
@@ -306,10 +337,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .card-footer-left {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -345,6 +384,12 @@
       color: #fca5a5;
     }
 
+    .btn.warn-soft {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.36);
+      color: #fcd34d;
+    }
+
     .btn.sm {
       padding: 5px 9px;
       font-size: 0.74rem;
@@ -358,13 +403,22 @@
       padding: 6px 8px;
     }
 
+    .btn.timer-mini {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.34);
+      color: var(--accent);
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      border-radius: 8px;
+    }
+
     .session-actions {
       display: flex;
       gap: 10px;
       margin-top: 10px;
     }
 
-    /* Banner flotante de descanso */
+    /* Banner flotante de descanso / crono de ejercicio */
     .rest-banner {
       position: fixed;
       left: 12px;
@@ -387,6 +441,10 @@
 
     .rest-banner.active {
       display: flex;
+    }
+
+    .rest-banner.exercise-mode {
+      background: #0f766e;
     }
 
     .rest-banner.ringing {
@@ -467,7 +525,7 @@
     }
 
     .list-item {
-      padding: 10px 0;
+      padding: 11px 0;
       border-top: 1px solid rgba(148, 163, 184, 0.1);
     }
 
@@ -495,10 +553,29 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .edit-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      gap: 8px;
+    }
+
     .form-grid {
       display: grid;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .form-row-3 {
@@ -513,8 +590,8 @@
       border: 1px solid var(--border-strong);
       color: var(--text);
       border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 0.88rem;
+      padding: 8px 10px;
+      font-size: 0.86rem;
       font-family: inherit;
     }
 
@@ -557,9 +634,23 @@
 <body>
   <header class="app-header">
     <div class="header-top">
-      <div style="min-width:0;">
-        <h1 class="brand-title">Entreno Pro</h1>
-        <p class="brand-sub" id="header-subtitle">Día 1 · Pecho, Hombro y Tríceps</p>
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Icono personalizado: figura levantando barra de pesas -->
+          <svg width="30" height="30" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="64" cy="26" r="11" fill="#38bdf8"/>
+            <path d="M48 46h32l-4 31H52l-4-31z" fill="#38bdf8"/>
+            <path d="M53 77h22l4 31h-9l-3-21-3 21h-9l3-31z" fill="#f8fafc"/>
+            <path d="M48 50L22 36M80 50l26-14" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+            <line x1="16" y1="36" x2="112" y2="36" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+            <rect x="11" y="24" width="10" height="24" rx="3" fill="#22c55e"/>
+            <rect x="107" y="24" width="10" height="24" rx="3" fill="#22c55e"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <h1 class="brand-title">Entreno Pro</h1>
+          <p class="brand-sub" id="header-subtitle">Día 1 · Pecho, Hombro y Tríceps</p>
+        </div>
       </div>
       <div class="session-pill">
         <span class="status-dot" id="session-dot"></span>
@@ -1065,16 +1156,20 @@
 
       let state = loadState();
       let currentTab = "routine";
+      let editingExerciseIndex = null;
       let sessionRunning = true;
       let sessionAccumulatedMs = 0;
       let sessionSegmentStartMs = Date.now();
-      let restEndTimeMs = null;
+
+      // Temporizador unificado: modo "rest" (descanso) o "exercise" (tiempo de ejercicio/plancha)
+      let timerMode = null;
+      let timerLabel = "";
+      let timerEndTimeMs = null;
       let restAlarmIntervalId = null;
       let sharedAudioCtx = null;
       let plainSummaryText = "";
       let toastTimerId = null;
 
-      // Desbloquea el AudioContext en móviles tras la primera interacción
       function unlockAudioContext() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1162,6 +1257,29 @@
         return state.drafts[day.id];
       }
 
+      // Busca el registro de la última sesión guardada para ese día y ejercicio
+      function getLastExerciseSummary(dayId, exerciseName) {
+        for (let i = 0; i < state.history.length; i++) {
+          const session = state.history[i];
+          if (session.dayId === dayId && Array.isArray(session.exercises)) {
+            for (let j = 0; j < session.exercises.length; j++) {
+              const ex = session.exercises[j];
+              if (ex.name === exerciseName && Array.isArray(ex.sets) && ex.sets.length) {
+                const parts = ex.sets.map(function (s) {
+                  if (ex.unit === "seg") return s.reps + "s";
+                  if (!s.weight) return "PCx" + s.reps;
+                  return s.weight + "kgx" + s.reps;
+                });
+                const dt = new Date(session.date);
+                const fecha = isNaN(dt.getTime()) ? "" : dt.toLocaleDateString("es-ES", { day: "2-digit", month: "short" });
+                return "Última (" + (fecha || "sesión") + "): " + parts.join(" · ");
+              }
+            }
+          }
+        }
+        return null;
+      }
+
       function calcEstimated1RM(weight, reps, unit) {
         if (unit === "seg") return null;
         const w = Number(weight) || 0;
@@ -1207,7 +1325,6 @@
         updateClocks();
       }
 
-      // Ráfaga de 4 pitidos agudos potentes + vibración
       function playLoudAlarmBurst() {
         try {
           if (navigator.vibrate) {
@@ -1247,10 +1364,10 @@
         } catch (err) {}
       }
 
-      function startPersistentRestAlarm() {
+      function startPersistentRestAlarm(msg) {
         if (restAlarmIntervalId !== null) return;
         playLoudAlarmBurst();
-        showToast("¡Tiempo de descanso terminado!");
+        showToast(msg || "¡Tiempo terminado!");
         restAlarmIntervalId = setInterval(function () {
           playLoudAlarmBurst();
         }, 2400);
@@ -1266,25 +1383,29 @@
         } catch (err) {}
       }
 
-      function startRestCountdown(seconds) {
+      function startCountdown(mode, seconds, label) {
         stopPersistentRestAlarm();
         const durSec = Math.max(5, Number(seconds) || state.defaultRestSeconds || 120);
-        restEndTimeMs = Date.now() + durSec * 1000;
+        timerMode = mode;
+        timerLabel = label || (mode === "exercise" ? "Tiempo de ejercicio" : "Descanso automático");
+        timerEndTimeMs = Date.now() + durSec * 1000;
         updateClocks();
       }
 
-      function adjustRestCountdown(deltaSec) {
-        if (restEndTimeMs === null) return;
-        restEndTimeMs += deltaSec * 1000;
-        if ((restEndTimeMs - Date.now()) > 0) {
+      function adjustCountdown(deltaSec) {
+        if (timerEndTimeMs === null) return;
+        timerEndTimeMs += deltaSec * 1000;
+        if ((timerEndTimeMs - Date.now()) > 0) {
           stopPersistentRestAlarm();
         }
         updateClocks();
       }
 
-      function stopRestCountdown() {
+      function stopCountdown() {
         stopPersistentRestAlarm();
-        restEndTimeMs = null;
+        timerMode = null;
+        timerLabel = "";
+        timerEndTimeMs = null;
         updateClocks();
       }
 
@@ -1302,26 +1423,33 @@
         const captionEl = document.getElementById("rest-caption");
         if (!bannerEl || !countEl) return;
 
-        if (restEndTimeMs !== null) {
-          const remainingSec = (restEndTimeMs - Date.now()) / 1000;
+        if (timerEndTimeMs !== null) {
+          const remainingSec = (timerEndTimeMs - Date.now()) / 1000;
           bannerEl.classList.add("active");
+          bannerEl.classList.toggle("exercise-mode", timerMode === "exercise");
           if (remainingSec > 0) {
             bannerEl.classList.remove("ringing");
-            if (captionEl) captionEl.textContent = "Descanso automático";
+            if (captionEl) captionEl.textContent = timerLabel;
             countEl.textContent = formatMMSS(remainingSec);
           } else {
             bannerEl.classList.add("ringing");
-            if (captionEl) captionEl.textContent = "¡Descanso finalizado!";
+            if (captionEl) {
+              captionEl.textContent = timerMode === "exercise"
+                ? "¡Serie de tiempo completada!"
+                : "¡Descanso finalizado!";
+            }
             countEl.textContent = "00:00";
-            startPersistentRestAlarm();
+            startPersistentRestAlarm(
+              timerMode === "exercise" ? "¡Tiempo de ejercicio terminado!" : "¡Tiempo de descanso terminado!"
+            );
           }
         } else {
           bannerEl.classList.remove("active");
           bannerEl.classList.remove("ringing");
+          bannerEl.classList.remove("exercise-mode");
         }
       }
 
-      // Genera el resumen en texto plano SOLO de la última sesión guardada
       function buildPlainTextSummary() {
         if (!state.history.length) {
           return "No hay ninguna sesión guardada todavía.";
@@ -1397,7 +1525,6 @@
         }
       }
 
-      // Guarda la sesión, actualiza la plantilla con tus pesos/reps nuevos y limpia solo los checks (V)
       function saveCurrentSession() {
         const day = getDayById(state.activeDayId);
         const draft = ensureDraft(day.id);
@@ -1423,7 +1550,6 @@
           };
         });
 
-        // Consolidar cambios de pesos, reps y número de series en la rutina base del día
         for (let i = 0; i < draft.exercises.length; i++) {
           const draftEx = draft.exercises[i];
           const updatedSetsData = draftEx.sets.map(function (s) {
@@ -1443,7 +1569,6 @@
             }
           }
 
-          // Reiniciar únicamente las marcas V manteniendo los nuevos pesos y reps
           for (let k = 0; k < draftEx.sets.length; k++) {
             draftEx.sets[k].done = false;
           }
@@ -1464,7 +1589,7 @@
         plainSummaryText = buildPlainTextSummary();
         sessionAccumulatedMs = 0;
         sessionSegmentStartMs = Date.now();
-        stopRestCountdown();
+        stopCountdown();
         saveState();
         showToast("Sesión guardada y marcas reiniciadas");
         currentTab = "history";
@@ -1487,6 +1612,7 @@
         for (let i = 0; i < buttons.length; i++) {
           buttons[i].addEventListener("click", function () {
             const chosenId = this.getAttribute("data-day-id");
+            editingExerciseIndex = null;
             if (currentTab === "edit") {
               state.editDayId = chosenId;
             } else {
@@ -1517,6 +1643,9 @@
             if (est && est > best1RM) best1RM = est;
           }
 
+          const lastRefText = getLastExerciseSummary(day.id, ex.name);
+          const isJumpRope = ex.name.toLowerCase().indexOf("comba") !== -1;
+
           html += '<article class="card">';
           html += '<div class="card-header">';
           html += '<div style="min-width:0;">';
@@ -1524,11 +1653,14 @@
           if (ex.note) {
             html += '<p class="card-note">' + ex.note + "</p>";
           }
+          if (lastRefText) {
+            html += '<p class="last-ref-tag">' + lastRefText + "</p>";
+          }
           html += "</div>";
           if (best1RM > 0) {
             html += '<span class="badge">1RM ' + best1RM + " kg</span>";
           } else {
-            html += '<span class="badge">' + (ex.unit === "seg" ? "Segundos" : "Series") + "</span>";
+            html += '<span class="badge">' + (ex.unit === "seg" ? "Tiempo (seg)" : isJumpRope ? "Saltos" : "Series") + "</span>";
           }
           html += "</div>";
 
@@ -1557,8 +1689,19 @@
           }
 
           html += '<div class="card-footer">';
-          html += '<button type="button" class="btn subtle" data-add-set="' + exIdx + '">+ Añadir serie</button>';
-          html += '<button type="button" class="btn subtle" data-remove-set="' + exIdx + '">- Quitar serie</button>';
+          html += '<div class="card-footer-left">';
+          html += '<button type="button" class="btn subtle" data-add-set="' + exIdx + '">+ Serie</button>';
+          html += '<button type="button" class="btn subtle" data-remove-set="' + exIdx + '">- Serie</button>';
+          html += "</div>";
+
+          // Cronómetro rápido para ejercicios de tiempo (planchas) o comba
+          if (ex.unit === "seg") {
+            const firstSec = Number(ex.sets[0] && ex.sets[0].reps) || 30;
+            html += '<button type="button" class="btn timer-mini" data-start-ex-timer="' + exIdx + '" data-sec="' + firstSec + '">⏱ Crono ' + firstSec + "s</button>";
+          } else if (isJumpRope) {
+            html += '<button type="button" class="btn timer-mini" data-start-ex-timer="' + exIdx + '" data-sec="60">⏱ Ronda 60s</button>';
+          }
+
           html += "</div>";
           html += "</article>";
         }
@@ -1591,7 +1734,7 @@
             targetSet.done = !targetSet.done;
             saveState();
             if (targetSet.done) {
-              startRestCountdown(state.defaultRestSeconds);
+              startCountdown("rest", state.defaultRestSeconds, "Descanso automático");
             }
             renderApp();
           });
@@ -1628,38 +1771,82 @@
           });
         }
 
+        const exTimerBtns = container.querySelectorAll("[data-start-ex-timer]");
+        for (let i = 0; i < exTimerBtns.length; i++) {
+          exTimerBtns[i].addEventListener("click", function () {
+            unlockAudioContext();
+            const eIndex = Number(this.getAttribute("data-start-ex-timer"));
+            const secVal = Number(this.getAttribute("data-sec")) || 30;
+            const exName = draft.exercises[eIndex].name;
+            startCountdown("exercise", secVal, "Crono · " + exName);
+          });
+        }
+
         const saveBtn = document.getElementById("save-session-btn");
         if (saveBtn) {
           saveBtn.addEventListener("click", saveCurrentSession);
         }
       }
 
+      // Edición completa: cambiar nombre, reordenar (subir/bajar), modificar series/peso/reps/unidad, borrar o añadir
       function renderEditTab(container) {
         const day = getDayById(state.editDayId);
         const subtitle = document.getElementById("header-subtitle");
         if (subtitle) subtitle.textContent = "Editar rutina · " + day.title;
 
         let html = '<article class="card">';
-        html += '<h2 class="card-title" style="margin-bottom:6px;">Ejercicios de ' + day.shortName + "</h2>";
-        html += '<p class="card-note" style="margin-bottom:8px;">Añade o elimina ejercicios de la plantilla del día</p>';
+        html += '<h2 class="card-title" style="margin-bottom:4px;">Ejercicios de ' + day.shortName + "</h2>";
+        html += '<p class="card-note" style="margin-bottom:8px;">Edita nombre, series o valores, reordena o añade ejercicios</p>';
 
         if (!day.exercises.length) {
           html += '<p class="card-note">No hay ejercicios en este día todavía.</p>';
         } else {
           for (let i = 0; i < day.exercises.length; i++) {
             const ex = day.exercises[i];
-            const setCount = Array.isArray(ex.setsData) ? ex.setsData.length : 0;
+            const setsArr = Array.isArray(ex.setsData) && ex.setsData.length ? ex.setsData : [{ weight: 0, reps: 10 }];
+            const firstSet = setsArr[0];
+            const isEditingThis = editingExerciseIndex === i;
+
             html += '<div class="list-item">';
             html += '<div class="list-row">';
-            html += '<span class="list-title">' + (i + 1) + ". " + ex.name + "</span>";
-            html += '<button type="button" class="btn danger sm" data-delete-ex="' + i + '">Eliminar</button>';
+            html += '<div style="min-width:0;">';
+            html += '<div class="list-title">' + (i + 1) + ". " + ex.name + "</div>";
+            html += '<div class="list-meta">' + (ex.note || buildExerciseNoteFromSets(setsArr, ex.unit)) + " · " + setsArr.length + " series</div>";
             html += "</div>";
-            html += '<div class="list-meta">' + (ex.note || "Plantilla") + " · " + setCount + " series</div>";
+            html += '<div class="item-actions">';
+            if (i > 0) {
+              html += '<button type="button" class="btn sm" data-move-up="' + i + '" aria-label="Subir ejercicio">↑</button>';
+            }
+            if (i < day.exercises.length - 1) {
+              html += '<button type="button" class="btn sm" data-move-down="' + i + '" aria-label="Bajar ejercicio">↓</button>';
+            }
+            html += '<button type="button" class="btn warn-soft sm" data-toggle-edit-ex="' + i + '">' + (isEditingThis ? "Cerrar" : "Editar") + "</button>";
+            html += '<button type="button" class="btn danger sm" data-delete-ex="' + i + '">Borrar</button>';
+            html += "</div>";
+            html += "</div>";
+
+            if (isEditingThis) {
+              html += '<div class="edit-box">';
+              html += '<input class="form-input" id="ex-edit-name-' + i + '" type="text" value="' + ex.name.replace(/"/g, "&quot;") + '" placeholder="Nombre del ejercicio" />';
+              html += '<div class="form-row-3">';
+              html += '<input class="form-input" id="ex-edit-sets-' + i + '" type="number" min="1" max="20" value="' + setsArr.length + '" placeholder="Series" />';
+              html += '<input class="form-input" id="ex-edit-weight-' + i + '" type="number" step="0.5" value="' + (Number(firstSet.weight) || 0) + '" placeholder="Peso kg" />';
+              html += '<input class="form-input" id="ex-edit-reps-' + i + '" type="number" min="1" value="' + (Number(firstSet.reps) || 10) + '" placeholder="Reps / seg" />';
+              html += "</div>";
+              html += '<select class="form-input" id="ex-edit-unit-' + i + '">';
+              html += '<option value="reps"' + (ex.unit !== "seg" ? " selected" : "") + ">Unidad: Repeticiones (reps)</option>";
+              html += '<option value="seg"' + (ex.unit === "seg" ? " selected" : "") + ">Unidad: Tiempo (seg)</option>";
+              html += "</select>";
+              html += '<button type="button" class="btn success" data-save-edit-ex="' + i + '">Guardar cambios del ejercicio</button>';
+              html += "</div>";
+            }
+
             html += "</div>";
           }
         }
 
         html += '<div class="form-grid">';
+        html += '<div class="list-title">Añadir nuevo ejercicio a ' + day.shortName + "</div>";
         html += '<input class="form-input" id="edit-ex-name" type="text" placeholder="Nombre del ejercicio" />';
         html += '<div class="form-row-3">';
         html += '<input class="form-input" id="edit-ex-sets" type="number" min="1" max="20" value="3" placeholder="Series" />';
@@ -1676,11 +1863,87 @@
 
         container.innerHTML = html;
 
+        const upBtns = container.querySelectorAll("[data-move-up]");
+        for (let i = 0; i < upBtns.length; i++) {
+          upBtns[i].addEventListener("click", function () {
+            const idx = Number(this.getAttribute("data-move-up"));
+            if (idx > 0) {
+              const temp = day.exercises[idx - 1];
+              day.exercises[idx - 1] = day.exercises[idx];
+              day.exercises[idx] = temp;
+              editingExerciseIndex = null;
+              delete state.drafts[day.id];
+              saveState();
+              renderApp();
+              showToast("Ejercicio subido");
+            }
+          });
+        }
+
+        const downBtns = container.querySelectorAll("[data-move-down]");
+        for (let i = 0; i < downBtns.length; i++) {
+          downBtns[i].addEventListener("click", function () {
+            const idx = Number(this.getAttribute("data-move-down"));
+            if (idx < day.exercises.length - 1) {
+              const temp = day.exercises[idx + 1];
+              day.exercises[idx + 1] = day.exercises[idx];
+              day.exercises[idx] = temp;
+              editingExerciseIndex = null;
+              delete state.drafts[day.id];
+              saveState();
+              renderApp();
+              showToast("Ejercicio bajado");
+            }
+          });
+        }
+
+        const toggleEditBtns = container.querySelectorAll("[data-toggle-edit-ex]");
+        for (let i = 0; i < toggleEditBtns.length; i++) {
+          toggleEditBtns[i].addEventListener("click", function () {
+            const idx = Number(this.getAttribute("data-toggle-edit-ex"));
+            editingExerciseIndex = editingExerciseIndex === idx ? null : idx;
+            renderApp();
+          });
+        }
+
+        const saveEditBtns = container.querySelectorAll("[data-save-edit-ex]");
+        for (let i = 0; i < saveEditBtns.length; i++) {
+          saveEditBtns[i].addEventListener("click", function () {
+            const idx = Number(this.getAttribute("data-save-edit-ex"));
+            const nameVal = document.getElementById("ex-edit-name-" + idx).value.trim();
+            if (!nameVal) {
+              showToast("El nombre no puede estar vacío");
+              return;
+            }
+            const setsCount = Math.max(1, Math.min(20, Number(document.getElementById("ex-edit-sets-" + idx).value) || 3));
+            const weightVal = Number(document.getElementById("ex-edit-weight-" + idx).value) || 0;
+            const repsVal = Math.max(1, Number(document.getElementById("ex-edit-reps-" + idx).value) || 10);
+            const unitVal = document.getElementById("ex-edit-unit-" + idx).value === "seg" ? "seg" : "reps";
+
+            const newSetsData = [];
+            for (let s = 0; s < setsCount; s++) {
+              newSetsData.push({ weight: weightVal, reps: repsVal });
+            }
+
+            day.exercises[idx].name = nameVal;
+            day.exercises[idx].unit = unitVal;
+            day.exercises[idx].setsData = newSetsData;
+            day.exercises[idx].note = buildExerciseNoteFromSets(newSetsData, unitVal);
+
+            editingExerciseIndex = null;
+            delete state.drafts[day.id];
+            saveState();
+            renderApp();
+            showToast("Ejercicio actualizado");
+          });
+        }
+
         const delButtons = container.querySelectorAll("[data-delete-ex]");
         for (let i = 0; i < delButtons.length; i++) {
           delButtons[i].addEventListener("click", function () {
             const idx = Number(this.getAttribute("data-delete-ex"));
             day.exercises.splice(idx, 1);
+            editingExerciseIndex = null;
             delete state.drafts[day.id];
             saveState();
             renderApp();
@@ -1707,10 +1970,7 @@
               setsData.push({ weight: weightVal, reps: repsVal });
             }
 
-            const noteText =
-              unitVal === "seg"
-                ? setsCount + " series · " + repsVal + " s"
-                : setsCount + " series · " + (weightVal > 0 ? weightVal + " kg x " : "PC x ") + repsVal;
+            const noteText = buildExerciseNoteFromSets(setsData, unitVal);
 
             day.exercises.push({
               id: day.id + "_ex_" + Date.now(),
@@ -1720,6 +1980,7 @@
               setsData: setsData
             });
 
+            editingExerciseIndex = null;
             delete state.drafts[day.id];
             saveState();
             renderApp();
@@ -1935,7 +2196,7 @@
             state = deepClone(DEFAULT_STATE);
             sessionAccumulatedMs = 0;
             sessionSegmentStartMs = Date.now();
-            stopRestCountdown();
+            stopCountdown();
             saveState();
             renderApp();
             showToast("Plan restaurado por defecto");
@@ -1969,6 +2230,7 @@
       for (let i = 0; i < navButtons.length; i++) {
         navButtons[i].addEventListener("click", function () {
           currentTab = this.getAttribute("data-tab");
+          editingExerciseIndex = null;
           renderApp();
         });
       }
@@ -1981,20 +2243,20 @@
       const restMinusBtn = document.getElementById("rest-minus-btn");
       if (restMinusBtn) {
         restMinusBtn.addEventListener("click", function () {
-          adjustRestCountdown(-15);
+          adjustCountdown(-15);
         });
       }
 
       const restPlusBtn = document.getElementById("rest-plus-btn");
       if (restPlusBtn) {
         restPlusBtn.addEventListener("click", function () {
-          adjustRestCountdown(15);
+          adjustCountdown(15);
         });
       }
 
       const restDoneBtn = document.getElementById("rest-done-btn");
       if (restDoneBtn) {
-        restDoneBtn.addEventListener("click", stopRestCountdown);
+        restDoneBtn.addEventListener("click", stopCountdown);
       }
 
       document.addEventListener("visibilitychange", updateClocks);
