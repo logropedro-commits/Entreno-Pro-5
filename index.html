@@ -1109,6 +1109,7 @@
         activeDayId: "day1",
         editDayId: "day1",
         defaultRestSeconds: 120,
+        lastSummaryText: "",
         drafts: {}
       };
 
@@ -1128,6 +1129,7 @@
                 activeDayId: parsed.activeDayId || "day1",
                 editDayId: parsed.editDayId || "day1",
                 defaultRestSeconds: Number(parsed.defaultRestSeconds) > 0 ? Number(parsed.defaultRestSeconds) : 120,
+                lastSummaryText: typeof parsed.lastSummaryText === "string" ? parsed.lastSummaryText : "",
                 drafts: parsed.drafts && typeof parsed.drafts === "object" ? parsed.drafts : {}
               };
               memoryFallbackState = deepClone(merged);
@@ -1450,12 +1452,8 @@
         }
       }
 
-      function buildPlainTextSummary() {
-        if (!state.history.length) {
-          return "No hay ninguna sesión guardada todavía.";
-        }
-
-        const item = state.history[0];
+      function formatSessionSummary(item) {
+        if (!item) return "";
         const dt = new Date(item.date);
         const dateLabel = isNaN(dt.getTime())
           ? String(item.date || "")
@@ -1481,8 +1479,18 @@
         return lines.join("\n");
       }
 
-      function copyPlainSummaryToClipboard() {
-        const text = buildPlainTextSummary();
+      function buildPlainTextSummary() {
+        return state.lastSummaryText || "";
+      }
+
+      function copyPlainSummaryToClipboard(customText) {
+        const text = typeof customText === "string" && customText.length > 0
+          ? customText
+          : (state.lastSummaryText || (state.history[0] ? formatSessionSummary(state.history[0]) : ""));
+        if (!text) {
+          showToast("No hay texto para copiar");
+          return;
+        }
         plainSummaryText = text;
         const box = document.getElementById("summary-output");
         if (box) box.value = text;
@@ -1490,7 +1498,7 @@
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
           navigator.clipboard.writeText(text).then(
             function () {
-              showToast("Última sesión copiada al portapapeles");
+              showToast("Sesión copiada al portapapeles");
             },
             function () {
               fallbackCopyFromTextarea(text);
@@ -1586,7 +1594,8 @@
         };
 
         state.history.unshift(record);
-        plainSummaryText = buildPlainTextSummary();
+        state.lastSummaryText = formatSessionSummary(record);
+        plainSummaryText = state.lastSummaryText;
         sessionAccumulatedMs = 0;
         sessionSegmentStartMs = Date.now();
         stopCountdown();
@@ -2036,13 +2045,16 @@
 
         const copyBtn = document.getElementById("history-copy-btn");
         if (copyBtn) {
-          copyBtn.addEventListener("click", copyPlainSummaryToClipboard);
+          copyBtn.addEventListener("click", function () {
+            copyPlainSummaryToClipboard(state.history[0] ? formatSessionSummary(state.history[0]) : "");
+          });
         }
 
         const clearAllBtn = document.getElementById("history-clear-all-btn");
         if (clearAllBtn) {
           clearAllBtn.addEventListener("click", function () {
             state.history = [];
+            state.lastSummaryText = "";
             plainSummaryText = "";
             saveState();
             renderApp();
@@ -2055,10 +2067,9 @@
           delHistoryBtns[i].addEventListener("click", function () {
             const idx = Number(this.getAttribute("data-delete-history"));
             state.history.splice(idx, 1);
-            plainSummaryText = buildPlainTextSummary();
             saveState();
             renderApp();
-            showToast("Sesión eliminada");
+            showToast("Sesión eliminada del historial");
           });
         }
       }
@@ -2081,14 +2092,14 @@
 
         html += '<article class="card">';
         html += '<h2 class="card-title">Resumen última sesión (texto plano)</h2>';
-        html += '<p class="card-note">Muestra únicamente tu último entrenamiento guardado para copiarlo y compartirlo</p>';
+        html += '<p class="card-note">Al guardar una sesión aparece aquí. Puedes limpiarlo tras copiarlo sin borrar tu historial</p>';
         html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">';
-        html += '<button type="button" class="btn success" id="copy-summary-btn">Copiar última sesión</button>';
-        if (state.history.length > 0) {
-          html += '<button type="button" class="btn danger" id="delete-last-session-btn">Borrar última sesión</button>';
+        html += '<button type="button" class="btn success" id="copy-summary-btn">Copiar texto</button>';
+        if (summaryText.length > 0) {
+          html += '<button type="button" class="btn warn-soft" id="clear-summary-box-btn">Limpiar recuadro</button>';
         }
         html += "</div>";
-        html += '<textarea class="summary-textarea" id="summary-output" readonly>' + summaryText + "</textarea>";
+        html += '<textarea class="summary-textarea" id="summary-output" readonly placeholder="Aquí aparecerá el resumen cuando pulses Guardar sesión...">' + summaryText + "</textarea>";
         html += "</article>";
 
         html += '<article class="card">';
@@ -2116,19 +2127,19 @@
 
         const copySummaryBtn = document.getElementById("copy-summary-btn");
         if (copySummaryBtn) {
-          copySummaryBtn.addEventListener("click", copyPlainSummaryToClipboard);
+          copySummaryBtn.addEventListener("click", function () {
+            copyPlainSummaryToClipboard(state.lastSummaryText);
+          });
         }
 
-        const deleteLastBtn = document.getElementById("delete-last-session-btn");
-        if (deleteLastBtn) {
-          deleteLastBtn.addEventListener("click", function () {
-            if (state.history.length > 0) {
-              state.history.shift();
-              plainSummaryText = buildPlainTextSummary();
-              saveState();
-              renderApp();
-              showToast("Última sesión borrada");
-            }
+        const clearBoxBtn = document.getElementById("clear-summary-box-btn");
+        if (clearBoxBtn) {
+          clearBoxBtn.addEventListener("click", function () {
+            state.lastSummaryText = "";
+            plainSummaryText = "";
+            saveState();
+            renderApp();
+            showToast("Recuadro limpiado (historial intacto)");
           });
         }
 
@@ -2174,6 +2185,7 @@
                   activeDayId: imported.activeDayId || "day1",
                   editDayId: imported.editDayId || "day1",
                   defaultRestSeconds: Number(imported.defaultRestSeconds) > 0 ? Number(imported.defaultRestSeconds) : 120,
+                  lastSummaryText: typeof imported.lastSummaryText === "string" ? imported.lastSummaryText : "",
                   drafts: imported.drafts && typeof imported.drafts === "object" ? imported.drafts : {}
                 };
                 saveState();
